@@ -1,4 +1,4 @@
-h1 heli`s dotfiles
+# heli`s dotfiles
 ## Screenshots
 
 ## Configs for
