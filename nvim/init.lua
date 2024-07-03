@@ -80,7 +80,7 @@ require("lazy").setup({
 					icon = "🐈",
 					color = "error",
 					alt = { "ISSUE", "FUCK" },
-				}, --NOTE: where is color back?
+				}, -- NOTE: where is color back?
 				TODO = {
 					icon = " ",
 					color = "info",
@@ -337,6 +337,7 @@ require("lazy").setup({
 			require("kanagawa").setup({
 				compile = false,
 				undercurl = false,
+				--transparent = true,
 				commentStyle = { italic = false, bold = false },
 				keywordStyle = { italic = false, bold = false },
 				statementStyle = { italic = false, bold = false },

@@ -2,10 +2,10 @@
 CONF_PATH = $$HOME"/.config"
 
 attach:
-	stow -t -v $(CONF_PATH) -S ./
+	stow -v -t $(CONF_PATH) -S ./
 unattach:
-	stow -t -v $(CONF_PATH) -D ./
+	stow -v -t $(CONF_PATH) -D ./
 reattach:
-	stow -t -v $(CONF_PATH) -R ./
+	stow -v -t $(CONF_PATH) -R ./
 debug:
-	sotw -t -v --simulate $(CONF_PATH)
+	sotw -v -t --simulate $(CONF_PATH)
