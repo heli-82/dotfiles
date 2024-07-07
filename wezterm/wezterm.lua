@@ -44,7 +44,7 @@ local dimmer = { brightness = 0.1 }
 config.background = {
 	{
 		source = {
-			File = "/home/heli/Pictures/Wallpapers/LimbusCompany/durante_blurred.png"
+			File = "/home/heli/Pictures/Wallpapers/LimbusCompany/dante.png"
 		},
 		repeat_x = 'NoRepeat',
 		hsb = dimmer
