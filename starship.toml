@@ -1,0 +1,19 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+
+format = '$all'
+
+
+# ~/.config/starship.toml
+
+[username]
+style_user = 'bold purple'
+style_root = 'bold yellow'
+show_always = true
+
+[character]
+success_symbol = '[❯](bold green)'
+
+[package]
+disabled = true

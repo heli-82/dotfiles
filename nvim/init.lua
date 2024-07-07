@@ -418,7 +418,8 @@ require("lazy").setup({
 				"rust_analyzer",
 				"clangd",
 				"pylsp",
-				"wgsl_analyzer"
+				"wgsl_analyzer",
+				"gopls"
 			}
 			local lsp_config = require("lspconfig")
 			for _, lsp_server in ipairs(lsp_servers) do
