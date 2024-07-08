@@ -1,7 +1,10 @@
 # heli`s dotfiles
-## Screenshots
-
 ## Configs for
  - nvim
  - wezterm
  - kitty
+ - starship
+ - zsh
+
+### Additional thanks for TehAwesomestKitteh
+`https://tehawesomestkitteh.tumblr.com/`

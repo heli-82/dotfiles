@@ -8,4 +8,4 @@ unattach:
 reattach:
 	stow -v -t $(CONF_PATH) -R ./
 debug:
-	sotw -v -t --simulate $(CONF_PATH)
+	stow -v -t --simulate $(CONF_PATH)
