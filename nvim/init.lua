@@ -58,6 +58,9 @@ vim.keymap.set("n", "<PageDown>", "<PageDown>zz")
 
 require("lazy").setup({
 	{
+		'arnamak/stay-centered.nvim'
+	},
+	{
 		"shortcuts/no-neck-pain.nvim",
 		keys = {
 			{ "<leader>x", "<cmd>NoNeckPain<cr>", desc = "Center Screen" }
@@ -146,6 +149,13 @@ require("lazy").setup({
 			require("buffer_manager").setup({})
 			vim.keymap.set("n", "<leader>b", require("buffer_manager.ui").toggle_quick_menu)
 		end
+	},
+	{
+		"tommcdo/vim-exchange",
+		-- cxx: exchange line
+		-- cx<motion>: exchange motion
+		-- X: exchange selection
+		-- cxc: clear exchange
 	},
 	{
 		"backdround/global-note.nvim",
@@ -300,8 +310,8 @@ require("lazy").setup({
 			options = {
 				theme = "auto",
 				refresh = { statusline = 1000, tabline = 1000, winbar = 1000 },
-				section_separators = { right = "", left = "" },
-				--section_separators = { left = "", right = "" },
+				--section_separators = { right = "", left = "" },
+				section_separators = { left = "", right = "" },
 				component_separators = { left = "", right = "" },
 			},
 			sections = {
@@ -334,14 +344,20 @@ require("lazy").setup({
 		lazy = false,
 		priority = 1024,
 		config = function()
+			local transparent = true
+			local color_overrides = {}
+			if transparent then
+				color_overrides = { theme = { all = { ui = { bg_gutter = "NONE" } } } }
+			end
 			require("kanagawa").setup({
+				transparent = transparent,
 				compile = false,
 				undercurl = false,
-				--transparent = true,
 				commentStyle = { italic = false, bold = false },
 				keywordStyle = { italic = false, bold = false },
 				statementStyle = { italic = false, bold = false },
-				overrides = function()
+				colors = color_overrides,
+				overrides = function(colors)
 					return {
 						["Boolean"] = { bold = false },
 						["Todo"] = { bold = false },
@@ -352,16 +368,46 @@ require("lazy").setup({
 						["@comment.warning"] = { bold = false },
 						["@comment.note"] = { bold = false },
 						["Conceal"] = { bold = false },
-						["CurSearch"] = { bold = false },
 						["CursorLineNr"] = { bold = false },
+						["CurSearch"] = { bold = false },
 						["MatchParen"] = { bold = false },
 						["ModeMsg"] = { bold = false },
 						["FloatTitle"] = { bold = false },
 						["Title"] = { bold = false },
+						["LinePad"] = { fg = colors.theme.ui.nontext, bg = colors.theme.ui.bg_gutter },
+						["FloatBorder"] = { fg = colors.theme.ui.float.fg_border, bg = not transparent and colors.theme.ui.bg or "NONE" },
+						["CmdlineCommand"] = { fg = colors.theme.diag.warning, bg = colors.theme.ui.bg },
+						["Pmenu"] = { bg = colors.theme.ui.bg_m3 },
+						["PmenuSbar"] = { bg = colors.theme.ui.bg_m1 },
+						["PmenuThumb"] = { bg = colors.theme.term[9] },
+						["PmenuSel"] = { bg = colors.theme.bg_visual },
+						["NormalFloat"] = { bg = not transparent and colors.theme.ui.float.bg or "NONE" },
+						["IndentWhitespace"] = { fg = "#303030" },
 					}
 				end,
 			})
-			vim.cmd("colorscheme kanagawa-dragon")
+			local termcolors = {
+				"#282A2E",
+				"#A54242",
+				"#8C9440",
+				"#DE935F",
+				"#5F819D",
+				"#85678F",
+				"#5E8D87",
+				"#707880",
+				"#373B41",
+				"#FF5555",
+				"#B5BD68",
+				"#F0C674",
+				"#81A2BE",
+				"#B294BB",
+				"#8ABEB7",
+				"#C5C8C6",
+			}
+			vim.cmd("colorscheme kanagawa-wave")
+			for i, color in ipairs(termcolors) do
+				vim.g["terminal_color_" .. i - 1] = color
+			end
 		end,
 	},
 	{
@@ -468,7 +514,8 @@ require("lazy").setup({
 			{ "<leader>S", desc = "Global Symbols" },
 			{ "<leader>d", desc = "Local Diagnostics" },
 			{ "<leader>D", desc = "Global Diagnostics" },
-			{ "<leader>q", "<cmd>TodoTelescope<cr>",   desc = "Quickfix Menu" }
+			{ "<leader>q", "<cmd>TodoTelescope<cr>",            desc = "Quickfix Menu" },
+			{ "<leader>r", "<cmd>Telescope lsp_references<cr>", desc = "Look for references" }
 		},
 		config = function()
 			require("telescope").setup({
@@ -476,7 +523,7 @@ require("lazy").setup({
 					layout_config = {
 						width = 0.90,
 						height = 0.90,
-						prompt_position = "bottom", --TODO: Make prompt and results anchor to the top side
+						prompt_position = "bottom", -- TODO: Make prompt and results anchor to the top side
 						preview_width = 0.5,
 					},
 					layout_strategy = "horizontal",
@@ -621,4 +668,3 @@ require("lazy").setup({
 		end,
 	}
 })
-
