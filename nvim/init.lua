@@ -375,7 +375,7 @@ require("lazy").setup({
 						["FloatTitle"] = { bold = false },
 						["Title"] = { bold = false },
 						["LinePad"] = { fg = colors.theme.ui.nontext, bg = colors.theme.ui.bg_gutter },
-						["FloatBorder"] = { fg = colors.theme.ui.float.fg_border, bg = not transparent and colors.theme.ui.bg or "NONE" },
+						["FloatBorder"] = { fg = colors.theme.ui.float.fg_border, bg = "NONE" },
 						["CmdlineCommand"] = { fg = colors.theme.diag.warning, bg = colors.theme.ui.bg },
 						["Pmenu"] = { bg = colors.theme.ui.bg_m3 },
 						["PmenuSbar"] = { bg = colors.theme.ui.bg_m1 },
@@ -532,6 +532,7 @@ require("lazy").setup({
 			})
 			require("telescope").load_extension("fzf")
 			local builtin = require("telescope.builtin")
+			vim.api.nvim_set_hl(0, "TelescopeBorder", {link = "FloatBorder"})
 			vim.keymap.set("n", "<leader>f", builtin.git_files, {})
 			vim.keymap.set("n", "<leader>F", builtin.find_files, {})
 			vim.keymap.set("n", "<leader>/", builtin.live_grep, {})
