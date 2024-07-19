@@ -106,7 +106,7 @@ require("lazy").setup({
 			},
 		},
 	},
-	{
+	--[[{
 		"ggandor/leap.nvim",
 		config = function()
 			local leap = require("leap")
@@ -117,7 +117,7 @@ require("lazy").setup({
 			-- { "M",  "<Plug>(leap-backward)",    desc = "Leap Backward" },
 			-- { "gm", "<Plug>(leap-from-window)", desc = "Leap Window" },
 		}
-	},
+	},]]
 	{
 		"stevearc/oil.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
