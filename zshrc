@@ -28,6 +28,7 @@ alias pipfix="python3 -m ensurepip"
 alias tmux="tmux -2"
 alias clown="git clone"
 alias yt-parallel=".//home/heli/Projects/repos/yt-parallel/yt-parallel.sh"
+alias cock="cargo"
 
 source ~/.zsh/zsh-syntax-highlighting.zsh
 

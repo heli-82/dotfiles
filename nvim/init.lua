@@ -20,6 +20,7 @@ if vim.g.neovide then
 	vim.o.guifont = "Hack Nerd Font:h14:#h-slight"
 end
 
+vim.opt.fillchars = {eob = " "}
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = false

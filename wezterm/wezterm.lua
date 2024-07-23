@@ -5,6 +5,8 @@ config.font = wezterm.font 'JetBrains Mono'
 config.color_scheme = 'Whimsy'
 config.use_fancy_tab_bar = false
 config.enable_tab_bar = false
+config.enable_wayland = false
+config.max_fps = 60
 
 config.window_padding = {
 	left = 0,
