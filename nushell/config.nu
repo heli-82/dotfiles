@@ -9,12 +9,18 @@
 
 alias nv = nvim
 alias clr = clear
+alias pacman = sudo pacman
+alias ca = cargo add
+alias cb = cargo build
+alias cr = cargo run
+alias scoof = spoof-dpi
 
+$env.EDITOR = "nvim"
 
 let dark_theme = {
     # color for nushell primitives
     separator: white_bold
-    leading_trailing_space_bg: { attr: n } # no fg, no bg, attr none effectively turns this off
+    leading_trailing_space_bg: { attr: n } # no fg, no bg, attr none effectively turns this offnu
     header: green_bold
     empty: blue
     # Closures can be used to choose colors for specific values.
@@ -233,7 +239,7 @@ $env.config = {
     use_grid_icons: true
     footer_mode: "25" # always, never, number_of_rows, auto
     float_precision: 2 # the precision for displaying floats in tables
-    buffer_editor: "" # command that will be used to edit the current line buffer with ctrl+o, if unset fallback to $env.EDITOR and $env.VISUAL
+    buffer_editor: "nvim" # command that will be used to edit the current line buffer with ctrl+o, if unset fallback to $env.EDITOR and $env.VISUAL
     use_ansi_coloring: true
     bracketed_paste: true # enable bracketed paste, currently useless on windows
     edit_mode: emacs # emacs, vi
@@ -896,4 +902,4 @@ $env.config = {
 }
 
 
-source ~/.zoxide.nu
+source zoxide.nu

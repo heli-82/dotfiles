@@ -1,6 +1,9 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+vim.cmd("autocmd BufReadPre,BufNewFile * let b:did_ftplugin = 1")
+vim.cmd("filetype plugin off")
+
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
@@ -20,7 +23,7 @@ if vim.g.neovide then
 	vim.o.guifont = "Hack Nerd Font:h14:#h-slight"
 end
 
-vim.opt.fillchars = {eob = " "}
+vim.opt.fillchars = { eob = " " }
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = false
@@ -59,20 +62,90 @@ vim.keymap.set("n", "<PageDown>", "<PageDown>zz")
 
 require("lazy").setup({
 	{
+		name = "bonk",
+		dir = "bonk",
+		config = function ()
+			local bonk = require("bonk")
+			bonk.setup({
+				size = 1
+			})
+		end
+	},
+	{
+		"ThePrimeagen/harpoon",
+		branch = "harpoon2",
+		requires = { "nvim-lua/plenary.nvim" },
+		keys = {
+			{ "<leader>ba", desc = "Add buffer to harpoon" },
+			{ "<leader>bb", desc = "Seek harpoon buffers" },
+			{ "<leader>bc", desc = "Remove buffer from harpoon" },
+			{ "<leader>bp", desc = "Previous harpoon buffer" },
+			{ "<leader>bn", desc = "Next harpoon buffer" },
+		},
+		config = function()
+			local harpoon = require("harpoon")
+			harpoon:setup({
+				settings = { save_on_ui_close = true, save_on_toggle = true },
+			})
+			vim.keymap.set("n", "<leader>ba", function() harpoon:list():add() end)
+			vim.keymap.set("n", "<leader>bb",
+				function()
+					harpoon.ui:toggle_quick_menu(harpoon:list(), {
+						--border = require("globals").border_chars,
+						title = " Harpoon ",
+						title_pos = "center",
+					})
+				end)
+			vim.keymap.set("n", "<leader>bc", function() harpoon:list():remove() end)
+			vim.keymap.set("n", "<leader>bp", function() harpoon:list():prev() end)
+			vim.keymap.set("n", "<leader>bn", function() harpoon:list():next() end)
+			local keys = "1234567890"
+			for i = 1, #keys do
+				local key = keys:sub(i, i)
+				vim.keymap.set("n", string.format("<C-%s>", key), function()
+					harpoon:list():select(i)
+				end)
+			end
+			harpoon:extend({
+				UI_CREATE = function(cx)
+					for i = 1, #keys do
+						local key = keys:sub(i, i)
+						vim.keymap.set("n", key, function()
+							harpoon:list():select(i)
+						end, { buffer = cx.bufnr })
+					end
+					vim.keymap.set("n", "<C-v>", function()
+						harpoon.ui:select_menu_item({ vsplit = true })
+					end, { buffer = cx.bufnr })
+					vim.keymap.set("n", "<C-s>", function()
+						harpoon.ui:select_menu_item({ split = true })
+					end, { buffer = cx.bufnr })
+				end,
+			})
+		end,
+	},
+	{
 		'arnamak/stay-centered.nvim'
 	},
 	{
 		"shortcuts/no-neck-pain.nvim",
+		lazy = false,
 		keys = {
 			{ "<leader>x", "<cmd>NoNeckPain<cr>", desc = "Center Screen" }
 		},
-		opts = {
-			buffers = {
-				right = {
-					enabled = false,
+		config = function()
+			require("no-neck-pain").setup({
+				buffers = {
+					right = {
+						enabled = false,
+					},
 				},
-			},
-		},
+			})
+			vim.cmd("NoNeckPain")
+		end
+		--[[opts = {
+
+		},]]
 	},
 	{
 		"folke/todo-comments.nvim",
@@ -140,6 +213,7 @@ require("lazy").setup({
 			vim.keymap.set("n", "<leader>p", require("telescope").extensions.projects.projects)
 		end
 	},
+	--[[
 	{
 		"j-morano/buffer_manager.nvim",
 		dependencies = { "nvim-lua/plenary.nvim" },
@@ -150,7 +224,7 @@ require("lazy").setup({
 			require("buffer_manager").setup({})
 			vim.keymap.set("n", "<leader>b", require("buffer_manager.ui").toggle_quick_menu)
 		end
-	},
+	},]]
 	{
 		"tommcdo/vim-exchange",
 		-- cxx: exchange line
@@ -334,7 +408,7 @@ require("lazy").setup({
 		"nvim-treesitter/nvim-treesitter",
 		config = function()
 			require("nvim-treesitter.configs").setup({
-				ensure_installed = { "lua", "rust" },
+				ensure_installed = { "lua", "rust", "c" },
 				highlight = { enable = true },
 			})
 		end,
@@ -411,15 +485,15 @@ require("lazy").setup({
 			end
 		end,
 	},
-	{
-		"folke/which-key.nvim",
-		event = "VeryLazy",
-		init = function()
-			vim.o.timeout = true
-			vim.o.timeoutlen = 300
-			require("which-key").setup({})
-		end,
-	},
+	-- {
+	-- 	"folke/which-key.nvim",
+	-- 	event = "VeryLazy",
+	-- 	init = function()
+	-- 		vim.o.timeout = true
+	-- 		vim.o.timeoutlen = 600
+	-- 		require("which-key").setup({})
+	-- 	end,
+	-- },
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
@@ -466,7 +540,8 @@ require("lazy").setup({
 				"clangd",
 				"pylsp",
 				"wgsl_analyzer",
-				"gopls"
+				"gopls",
+				-- "vscode-css-languageserver"
 			}
 			local lsp_config = require("lspconfig")
 			for _, lsp_server in ipairs(lsp_servers) do
@@ -533,7 +608,7 @@ require("lazy").setup({
 			})
 			require("telescope").load_extension("fzf")
 			local builtin = require("telescope.builtin")
-			vim.api.nvim_set_hl(0, "TelescopeBorder", {link = "FloatBorder"})
+			vim.api.nvim_set_hl(0, "TelescopeBorder", { link = "FloatBorder" })
 			vim.keymap.set("n", "<leader>f", builtin.git_files, {})
 			vim.keymap.set("n", "<leader>F", builtin.find_files, {})
 			vim.keymap.set("n", "<leader>/", builtin.live_grep, {})

@@ -1,0 +1,619 @@
+chsh -s /usr/bin/nu
+z Pictures/
+ls
+git clone git@gitea.com:heli82/Wallpapers.git
+rm Wallpaper/
+rm -r Wallpaper/
+ls
+clr
+z con
+nv hypr/
+pacman -S fuzzel
+sudo pacman -S fuzzel
+nv
+z nushell/
+nv
+source config.nu
+pacman -S wayshot
+z ..
+z hypr
+nv
+yay -S wayshot
+yay -S wayshot-bin
+pacman -S wl-copy
+sudo pacman -S wl-copy
+sudo pacman -S wl-copy 
+yay -S wl-copy
+yay -S wl-copy-bin
+z nu
+nv
+z dot
+git pull
+nv nu
+z do
+nv 
+nv
+make clear
+make reattach
+make attach
+make cla
+make clear
+z 
+zi
+nv
+make attach
+nv
+make reattach
+make attach
+zi
+z dot 
+nv 
+nv
+z pro
+ls
+z rs
+ls
+mkdir qt-bind
+z qt-bind/
+..
+rm -r qt-bind/
+cargo new qt-bind
+z qt-bind/
+cargo add qt-rust
+cargo add rust-qt
+pacman -S qt6-base-dev
+nv
+cr
+cargo run
+z ..
+cal 
+z dot
+nv
+source config.nu
+ca
+clr
+z rs
+ls
+cargo new gtk-rs-images
+sudo pacman -S gtk4 base-devel<\n>
+clr
+ls
+z gtk-rs-images/
+ls
+cargo add gtk4 --rename gtk --features v4_12
+cr
+z dt
+z dot
+nv
+cr
+source nushell/config.nu
+:q
+z gtk
+cr
+ca rusqlite
+cr
+nv
+ls
+cats.db
+cat cats.db
+open cats.db
+open cats.db | query db "SELECT * FROM cat_colors"
+cr
+open cats.db | query db "SELECT * FROM cat_colors"
+cr
+open cats.db | query db "SELECT * FROM cat_colors"
+cr
+ls
+rm cats.db
+ls src
+clr
+open images.db | query db "SELECT * FROM images"
+open cats.db | query db "SELECT * FROM cat_colors"
+open images.db | query db "SELECT * FROM images"
+open images
+open images.db
+open images.db | query db "SELECT * FROM images"
+cr
+open images.db | query db "SELECT * FROM images"
+cr
+ls
+open images.db | query db "SELECT * FROM images"
+open images.db | query db "SELECT * FROM imag"
+cat images.db
+cr
+open images.db | query db "SELECT * FROM imag"
+open images.db | query db "SELECT * FROM images"
+cr
+z pic
+ls
+z tagger
+z Tagger/
+ls
+open images.db | query db "SELECT * FROM images"
+open images.db | query db "DELETE * FROM images"
+open images.db | query db "DELETE FROM images"
+cr
+open images.db | query db "SELECT * FROM images"
+nv
+cargo remove gtk
+cargo remove gtk4
+cat Cargo.toml
+nv
+..
+ls
+mv gtk-rs-images/ tagger
+ls
+cr
+z tagger
+cr
+z tagger
+ls
+z rs/tagger
+z pro/rs/tagger
+cd Pro/rs/tagg
+..
+...
+z heli/
+cd Projects/rs/tagger/
+.
+z
+z Projects/rs/tagger/
+cr
+z
+ls
+z dot
+nv
+nv
+z tag
+nv
+cr
+yt-parallel
+yt-parallel.sh
+z rep
+ls
+z yt-parallel/
+./install.sh
+z music
+z Music/
+ls
+ls | split "."
+ls | split name "."
+ls | split column "."
+ls.name | split column "."
+ls.uname | split column "."
+ls | each { |name| split column "."}
+ls | each { |name| split name "." }
+ls | each { |name| split "." }
+ls | each { |name| split }
+ls | each { |name| str | split }
+ls | each { |name| split }
+ls | each { |name| split column "." }
+ls | each { |name| str | split column "." }
+ls | each { |name| name | split column "." }
+ls | each { |x| x.name | split column "." }
+ls | each { |x| x.name split column "." }
+ls | each { |x| x.name}
+ls | each { |x| x}
+ls | each { |name| <\n>}
+ls | each { |name| name}
+le
+ls
+ls | sort-by size
+ls | sort-by size | name
+ls | sort-by size | str
+ls | sort-by size | get name
+ls | sort-by size | get name | ends-with .mp3
+ls | sort-by size | get name | ends-with ".mp3"
+ls | sort-by size | get name | str ends-with ".mp3"
+ls | sort-by size | get name | where str ends-with ".mp3"
+ls | sort-by size | get name | where (str ends-with ".mp3")
+ls | sort-by size | get name | where (str ends-with ".part")
+ls | sort-by size | get name | where (str ends-with ".part") | each {|x| rm x}
+ls | sort-by size | get name | where (str ends-with ".part") | each {|x| rm $x}
+ls
+ls | sort-by size | get name | where (str ends-with ".webp") | each {|x| rm $x}
+ls
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x "p2:\eternal\punishment/$x"}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x `p2:eternal punishment/`$x}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x `p2:eternal punishment/$x`}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x 'p2:eternal punishment/$x'}
+mv `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3` `p2: eternal punishment/``AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3`
+z `p2: eternal punishment/`
+ls
+mv `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3` AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3
+mv `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3` 'AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3'
+mv `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3` `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3`
+mv ```AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3` `AMV10 Earth Dragons - Persona 2 Eternal Punishment (PSP).mp3`
+ls
+z ..
+ls
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x `p2:eternal punishment/$x`}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x `p2:eternal punishment/`+$x}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x $'p2:eternal punishment/($x)'}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x $'p2: eternal punishment/($x)'}
+ls `p2: eternal punishment/`
+cd `p2: eternal punishment/`
+ls
+rm '[ Library Of Ruina ] Children of the City.mp3'
+ls
+z 
+z cot
+z dot
+nv
+z pro
+l
+ls
+mkdir nu
+ls
+z nu
+nv test.nu
+./test.nu
+chmod +x test.nu
+./test.nu
+nv test.nu
+./test.nu
+nv test.nu
+./test.nu
+let x = 42
+x
+$x
+nv
+nv test.nu
+./test.nu
+nv test.nu
+./test.nu
+nv test.nu
+./test.nu
+nv test.nu
+ls
+ls | where size > 1b
+ls | where size > 1kb
+ls | where modified < 1min
+ls | where (modified | duration) < 1min
+ls | modified
+ls |get  modified
+ls | get  modified | describe
+ls | get  modified | into duration
+ls | get modified | into duration
+ls | (get modified | into duration)
+help into duration
+ls | each { |x| $x.modified }
+ls | each { |x| $x.modified | into duration}
+ls | each { |x| $x.modified > 3min}
+ls | each { |x| $x.modified > 3min into date}
+ls | each { |x| $x.modified > (3min | into date)}
+ls | each { |x| $x.modified > (3min | into datetime)}
+ls | each { |x| ($x.modified) }
+ls | each { |x| ($x.modified | into duration) }
+nv test.nu
+z dot
+ls
+mkdir eww
+z eww
+ls
+mkdir bar
+z bar
+nv
+helix --health
+pacman -S vscode-css-languageserver
+vscode-css-language-server 
+vscode-css-languageserver 
+clr
+nv ...
+nv
+nv ...
+nv
+mkdir scripts
+nv
+pacman -S eww
+yay -S eww
+yay -S eww-bin
+yay -S eww
+pacman -Syu
+yay -Syu
+yay -Rs rustrover
+yay -Syu
+z
+z repos
+git clone https://github.com/hufrea/byedpi
+z byedpi/
+z ..
+ls
+git clone https://github.com/xvzc/SpoofDPI
+z SpoofDPI/
+ls
+./install.sh
+chmod +x install.sh
+./install.sh
+go build .
+go build ./cmd/...
+go build cmd/...
+z ..
+curl -fsSL https://raw.githubusercontent.com/xvzc/SpoofDPI/main/install.sh
+pacman -S go
+curl -fsSL https://raw.githubusercontent.com/xvzc/SpoofDPI/main/install.sh | bash -s linux-mips
+SpoofDPI/install.sh
+curl -fsSL https://raw.githubusercontent.com/xvzc/SpoofDPI/main/install.sh | bash -s linux-amd64
+z
+z .spoof-dpi/
+ls
+z bin
+ls
+./spoof-dpi
+clr
+z dot
+nv
+z .spoof-dpi/
+z mus
+ls
+./bin/spoof-dpi
+ls | sort-by size | get name | where (str ends-with ".mp3")
+nv
+nv nushell/config.nu
+nv
+z dot
+clr
+z dot
+zi dot
+clr
+nv
+zi c
+nv
+zi c
+zi dot
+zi
+zi pro
+z dot
+ls
+yt-dlp --help
+yt-dlp --help | less
+yt-dlp https://music.youtube.com/watch?v=AJ8FaHbom4M&si=sSKMuA6iZYkPW7V0
+nv
+z tagger
+ls
+z mus
+ls | sort-by size | get name | where (str ends-with ".webp") | each {|x| rm $x}
+ls | sort-by size | get name | where (str ends-with ".part") | each {|x| rm $x}
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| rm $x}
+ls
+nv
+..
+ls
+z nu
+ls
+nv test.nu
+./test.nu
+nv test.nu
+./test.nu
+nv test.nu
+./test.nu
+nu test.nu
+./test.nu
+nv test.nu
+z dot
+nv
+z nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+input listen 
+input 
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+nu test.nu
+clr
+nu test.nu
+nv test.nu
+nu test.nu
+nv test.nu
+let track_links = yt-dlp https://music.youtube.com/playlist?list=PLN_pRJJ0V5DFvm8IBE0pm64lWBbdKq2se&si=FBOZQzlxI0NvokKn  --flat-playlist --print url
+$track_links
+$track_links | describe
+$track_links
+$track_links | lines | describe
+$track_links | lines
+nv
+nu test.nu
+nv
+nu test.nu
+clr
+nc
+nv
+nu test.nu
+clr
+nu test.nu
+nv
+z rep
+ls
+z nu
+ls
+nv
+nu test.nu
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x $'p5x/($x)'}
+mkdir p5x
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x $'p5x/($x)'}
+ls
+ls p5x
+ls | sort-by size | get name | where (str ends-with ".mp3") | each {|x| mv $x $'p5x/($x)'}
+ls *.mp3
+mv *.mp3 p5x/
+z dot
+nv
+nv
+nv +NoNeckPain
+nv
+z dot
+nv
+ls
+./bin/spoof-dpi
+z
+./.spoof-dpi/bin/spoof-dpi
+nv nvim/lua/cat.lua
+nv
+source nushell/config.nu
+spoof-dpi
+echo $env.PATH
+z dot
+nv
+echo $env.PATH
+spoof-dpi
+z dot
+nv
+z dot 
+make attach
+nv
+z  .config/nvi
+ls
+z dot
+make attach
+nv
+spoof-dpi 
+z dot
+nv
+z dot
+nv
+nv
+z
+z Projects/
+ls
+rs
+z rs
+ls
+cargo new e-tagger
+z e-tagger/
+ls
+cargo add eframe
+cr
+nv
+z nu
+ls
+cat *
+nu test.nu
+cat *
+z must
+z mus
+ls
+mv *.mp3 'astral chain'ls
+ls
+nf
+ls | where type == dir
+ls | where type == file
+z e-tagger/
+z e-tagger
+ls
+cr
+nv
+yay -Rs huion-tablet
+z
+yay -Rs huion-tablet-bin
+scoof
+z e-tagger
+z hypr
+z .config/hypr/
+ls
+nv
+amberol
+wezterm
+z dot
+ls
+z wezterm
+ls
+cat wezterm.lua
+nv wezterm.lua
+wez
+wezterm 
+z .config/xdg-desktop-portal-kderc
+z .config/
+ls
+nv xdg-desktop-portal-kderc
+:Wq
+:q
+amberol
+z Downloads/
+ls
+git clone https://github.com/ZorinOS/zorin-desktop-themes.git
+z rs
+ls
+z e-tagger/
+ls
+cr
+z ..
+ls
+cargo new e-test
+nv
+z e-test/
+z dot
+nv
+z e-test/
+z Projects/rs/e-test/
+ls
+..
+rm -r e-test
+cargo new e-news
+z e-news/
+ls
+cargo new headlines
+cargo new newsapi
+ls
+z newsapi
+l
+ss
+clr
+ls
+..
+ls
+nv
+z headlines/
+cargo add eframe
+..
+z newsapi/
+z
+z e-news
+nv
+..
+rm -r e-news
+ls
+z e-tagger
+nv
+z dot
+ls
+git commit
+git add .
+z dot
+ls
+z dot
+nv 
+source config.nu
+source nushell/config.nu
+z dot
+nv
+source nushell/config.nu
+$env.EDITOR
