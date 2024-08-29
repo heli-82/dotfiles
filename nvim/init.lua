@@ -511,6 +511,8 @@ require("lazy").setup({
 			require("mason-lspconfig").setup({
 				ensure_installed = { "lua_ls" }
 			})
+			require'lspconfig'.cssls.setup{}
+			require'lspconfig'.html.setup{}
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 			-- vim.api.nvim_create_autocmd("LspAttach", {
@@ -541,7 +543,7 @@ require("lazy").setup({
 				"pylsp",
 				"wgsl_analyzer",
 				"gopls",
-				-- "vscode-css-languageserver"
+				"zls"
 			}
 			local lsp_config = require("lspconfig")
 			for _, lsp_server in ipairs(lsp_servers) do
@@ -582,8 +584,8 @@ require("lazy").setup({
 		"nvim-telescope/telescope.nvim",
 		dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope-fzf-native.nvim" },
 		keys = {
-			{ "<leader>f", desc = "Find Git Files" },
-			{ "<leader>F", desc = "Find All Files" },
+			{ "<leader>F", desc = "Find Git Files" },
+			{ "<leader>f", desc = "Find All Files" },
 			{ "<leader>/", desc = "Find Text" },
 			-- { "<leader>b", desc = "Buffers" },
 			{ "<leader>s", desc = "Local Symbols" },
@@ -601,6 +603,10 @@ require("lazy").setup({
 						height = 0.90,
 						prompt_position = "bottom", -- TODO: Make prompt and results anchor to the top side
 						preview_width = 0.5,
+					},
+					file_ignore_patterns = {
+						".*import",
+						".*png"
 					},
 					layout_strategy = "horizontal",
 					wrap_results = true,

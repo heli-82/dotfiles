@@ -617,3 +617,188 @@ z dot
 nv
 source nushell/config.nu
 $env.EDITOR
+z Projects/web/css_supremacy/
+nv
+npm i -g vscode-langservers-extracted
+sudo npm i -g vscode-langservers-extracted
+nv
+z css
+ls
+nv
+yay -Syu
+yay -S floorp-bin
+yay -S floorp
+yay - floorp
+yay -Rs floorp
+yay -Rs floorp-bin
+yay -S floorp-bin
+z Downloads/Ableton.Live.11.Suite.v11.3.2.WIN/
+ls
+wine Ableton.Live.11.Suite.v11.3.2.Win/\
+z Ableton.Live.11.Suite.v11.3.2.Win/
+ls
+wine `Ableton Live 11 Suite Installer.exe`
+pacman -S wine
+z Projects/godot/
+ls
+git clone https://gitea.com/heli82/slay_the_godot
+git clone git@gitea.com:heli82/slay_the_godot.git
+10 - 20 - 30 - 35
+pacman -S caps
+caps
+cupsctl 
+pacman -S cups
+pacman -Syu
+pacman -S winetricks
+winetricks 
+pacman -S bottles
+1920 / 1080
+z Projects/godot/slay_the_godot/
+ls
+nv
+nv 
+z dot
+ls
+nv
+z godot
+nv
+z dot
+ls
+z gotod
+z godot
+ls
+nv
+scoof
+yt-dlp https://music.youtube.com/watch?v=CXcEbr1ixEc&si=9yiP4mknc3W8gz4W
+pacman -S zig
+z pro
+clr
+mkdir zig
+z zig
+ls
+mkdir hello_world
+z hello_world/
+zig init
+nv
+pacman -S zls
+z dot
+nv
+z hell
+ls
+zig src/main.zig
+zig run src/main.zig
+zig test src/root.zig
+zig fmt src/main.zig
+zig test src/root.zig
+zig fmt src/main.zig
+zig test src/main.zig
+zig run src/main.zig
+nv
+clr
+z dot
+lsd
+ls
+clr
+ls
+nv
+z zig
+ls
+z hello_world/
+z sla
+git reset
+git reset --hard
+zig run src/main.zig
+nv
+z ..
+ls
+mkdir hands
+z hands/\
+z hands/
+ls
+zig init 
+zig run src/main.zig
+qualc
+qalc
+zig run src/main.zig
+clr
+zig run src/main.zig
+clr
+zig run src/main.zig
+clr
+zig run src/main.zig
+nv
+zig run src/main.zig
+zig run src/main.zig -freference-trace
+clr
+zig run src/main.zig -freference-trace
+rm \
+ls
+clr
+zig run src/main.zig
+zig run src/main.zig -Zheap-size=100000000
+zig run src/main.zig
+zig build -Zheap-size=100000000
+zig build -h
+zig build
+zig run src/main.zig
+w
+zig run src/main.zig
+clr
+zig run src/main.zig
+w
+zig run src/main.zig
+w
+clr
+zig run src/main.zig
+w
+clr
+zig run src/main.zig
+clr
+zig run src/main.zig
+w
+zig run src/main.zig
+w
+zig run src/main.zig
+clr
+zig run src/main.zig
+zig buld
+zig build
+clr
+./zig-out/bin/hands
+clr
+nv
+cd/
+cd /
+./dev/random
+random
+random dice
+nv dev/urandom
+cat dev/random
+clr
+z hands/
+z hands
+ls
+git init
+nv .gitignore
+git add .
+git status
+git remove .
+git reset .
+git status
+nv .gitignore
+git add .
+git status
+git commit
+z
+cat .ssh/id_ed25519.pub
+z hands
+git remote add origin git@github.com:heli-82/hands.git
+git push -u origin main
+git commit
+lazygit 
+git push -u origin master
+nv
+zdot
+z dot
+ls
+nv
