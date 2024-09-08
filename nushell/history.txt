@@ -802,3 +802,117 @@ zdot
 z dot
 ls
 nv
+git reset --hard origin/main
+git status
+z dot
+nv .gitignore
+git commit
+git add .gitignore
+git commit -m "ignors are changed"
+git push
+cat .ssh/id_ed25519.pub
+godot --version
+zsh
+clr
+z pro/c
+z Projects/c/libtest/
+nv
+pacman -Qi gwenview 
+pacman -S nvtop
+yt-parallel.sh https://music.youtube.com/playlist?list=PLEbSKiA_LJmO7Q4TJKLAmDsArEbChY8j9
+pacman -S tag-studio
+yt-parallel.sh 
+z tagger
+z godot
+ls
+z tagger
+git init
+git commit -m "Initial commit"
+git add .
+z ..
+z e-tagger/
+ls
+git init
+git commit -m "Initial commit"
+git add .
+ls
+git commit -m "Initial commit"
+git remote add origin git@github.com:heli-82/e-tagger.gin
+git remote add origin git@github.com:heli-82/e-tagger.git
+git remote remove origin
+git remote add origin git@github.com:heli-82/e-tagger.git
+git push -u origin main
+git pull
+git add LICENSE
+git commit -m "GPL3 license added"
+git push -u origin main
+git pull
+git pull origin main
+git config pull.rebase false
+git pull origin main
+git config pull.rebase true
+git pull origin main
+git push -u origin main
+z hands
+z Projects/
+ls
+z repos
+l
+ls
+z ..
+ls
+mkdir zig
+ls
+dust
+z rs
+cargo clean
+ls
+z bevy_experiments/
+cargo clean
+z shader/
+ls
+cargo clean
+z ..
+ls
+z rapier_2d/
+cargo clean
+cd.
+cd
+ls
+z Projects/
+ls
+dust
+tree
+z zig/
+ls
+git clone git@github.com:heli-82/hands.git
+ls
+z hands/
+ls
+zig run src/main.zig
+htop
+btop
+nv
+z dot
+ls
+nv
+z hands
+ls
+pacman -S rolistream
+zsh
+zig run src/main.zig
+nv
+git commit
+git add .
+ls
+git commit 
+git push
+nv
+z dot
+ls
+nv
+z hands
+nv
+nv
+git commit
+nv .gitignore

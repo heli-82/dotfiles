@@ -64,7 +64,7 @@ require("lazy").setup({
 	{
 		name = "bonk",
 		dir = "bonk",
-		config = function ()
+		config = function()
 			local bonk = require("bonk")
 			bonk.setup({
 				size = 1
@@ -511,9 +511,11 @@ require("lazy").setup({
 			require("mason-lspconfig").setup({
 				ensure_installed = { "lua_ls" }
 			})
-			require'lspconfig'.cssls.setup{}
-			require'lspconfig'.html.setup{}
+			require 'lspconfig'.cssls.setup {}
+			require 'lspconfig'.html.setup {}
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			capabilities.textDocument.completion.completionItem.snippetSupport = false
+			-- capabilities.textDocument.completion.completionItem.insertReplaceSupport = false
 
 			-- vim.api.nvim_create_autocmd("LspAttach", {
 			-- 	callback = function(args)
@@ -641,7 +643,7 @@ require("lazy").setup({
 	},
 	{
 		"hrsh7th/nvim-cmp",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
+		dependencies = { "nvim-tree/nvim-web-devicons", "hrsh7th/cmp-nvim-lsp-signature-help" },
 		config = function()
 			local cmp = require("cmp")
 			local kinds = {
@@ -704,6 +706,7 @@ require("lazy").setup({
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
 					{ name = "buffer" },
+					{ name = "nvim_lsp_signature_help" }
 				}),
 				mapping = cmp.mapping.preset.insert({
 					["<Enter>"] = cmp.mapping.confirm(),
