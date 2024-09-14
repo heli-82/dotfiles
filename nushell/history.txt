@@ -937,3 +937,6 @@ nf
 neofetch
 z dot
 git status
+git add .
+git commit -m "dark hour"
+make attach

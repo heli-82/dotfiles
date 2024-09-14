@@ -97,6 +97,7 @@ config.background = {
 		repeat_y = "NoRepeat",
 		vertical_align = "Bottom",
 		horizontal_align = "Right",
+		vertical_offset = "-1.0cell",
 		horizontal_offset = "-2.0cell",
 		hsb = dimmer
 	}
