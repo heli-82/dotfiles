@@ -916,3 +916,24 @@ nv
 nv
 git commit
 nv .gitignore
+git add .
+git commit
+git push
+git status
+z Downloads/
+clown https://github.com/heli-82/p3r-saves
+git clone https://github.com/heli-82/p3r-saves
+git clone git@github.com:heli-82/p3r-saves.git
+z dot
+git fetch
+git pull
+p3r-dir
+nv nushell/config.nu
+git clone git@github.com:heli-82/p3r-saves.git
+z 76561199628631399/
+ls
+qalc
+nf
+neofetch
+z dot
+git status

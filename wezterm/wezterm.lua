@@ -89,7 +89,7 @@ config.background = {
 	},
 	{
 		source = {
-			File = wezterm.config_dir .. "/funny_cat.png"
+			File = wezterm.config_dir .. "/dark_hour.png"
 		},
 		width = "240px",
 		height = "240px",
