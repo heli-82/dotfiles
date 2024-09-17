@@ -46,7 +46,7 @@ vim.opt.cursorlineopt = "number"
 -- 	trail = "―",
 -- }
 vim.opt.shortmess = "aoOstTWIcC"
-
+vim.diagnostic.config({ virtual_text = false, underline = true })
 --vim.cmd([[match WrongWhitespace /\s\+$/]])
 --vim.api.nvim_set_hl(0, "WrongWhitespace", { bg = "#FF0000" })
 

@@ -14,6 +14,7 @@ alias ca = cargo add
 alias cb = cargo build
 alias cr = cargo run
 alias scoof = spoof-dpi
+alias p3r-dir = /home/heli/.local/share/Steam/steamapps/compatdata/2161700/pfx/drive_c/users/steamuser/AppData/Roaming/SEGA/P3R/Steam/76561199628631399
 
 $env.EDITOR = "nvim"
 
