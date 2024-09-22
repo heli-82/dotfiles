@@ -89,16 +89,16 @@ config.background = {
 	},
 	{
 		source = {
-			File = wezterm.config_dir .. "/dark_hour.png"
+			File = wezterm.config_dir .. "/niko.png"
 		},
-		width = "240px",
-		height = "240px",
+		width = "254px",
+		height = "178px",
 		repeat_x = "NoRepeat",
 		repeat_y = "NoRepeat",
 		vertical_align = "Bottom",
 		horizontal_align = "Right",
 		vertical_offset = "-1.0cell",
-		horizontal_offset = "-2.0cell",
+		horizontal_offset = "0.0cell",
 		hsb = dimmer
 	}
 }
