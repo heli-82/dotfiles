@@ -6,6 +6,7 @@
 # https://www.nushell.sh/book/coloring_and_theming.html
 # And here is the theme collection
 # https://github.com/nushell/nu_scripts/tree/main/themes
+def venv-activate [] {'source .venv/bin/activate' | zsh -c $in};
 
 alias zl = zellij
 alias nv = nvim
@@ -14,7 +15,10 @@ alias pacman = sudo pacman
 alias ca = cargo add
 alias cb = cargo build
 alias cr = cargo run
-alias scoof = spoof-dpi
+alias scoof = spoofdpi
+alias vv = python -m venv .venv
+alias va = venv-activate 
+alias cia = ciadpi -f 1 --md5sig --disoob 3+s
 alias p3r-dir = /home/heli/.local/share/Steam/steamapps/compatdata/2161700/pfx/drive_c/users/steamuser/AppData/Roaming/SEGA/P3R/Steam/76561199628631399
 
 $env.EDITOR = "nvim"

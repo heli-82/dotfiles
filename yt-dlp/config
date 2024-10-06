@@ -1,0 +1,8 @@
+
+-o /home/heli/Music/%(title)s.%(ext)s
+-x 
+--audio-format mp3
+--embed-thumbnail
+--embed-metadata
+--proxy socks5://127.0.0.1:1080
+--file-access-retries infinite

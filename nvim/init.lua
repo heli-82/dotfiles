@@ -72,6 +72,16 @@ require("lazy").setup({
 		end
 	},
 	{
+		"OXY2DEV/markview.nvim",
+		lazy = false, -- Recommended
+		-- ft = "markdown" -- If you decide to lazy-load anyway
+
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons"
+		}
+	},
+	{
 		"ThePrimeagen/harpoon",
 		branch = "harpoon2",
 		requires = { "nvim-lua/plenary.nvim" },
@@ -501,15 +511,15 @@ require("lazy").setup({
 			end
 		end,
 	},
-	-- {
-	-- 	"folke/which-key.nvim",
-	-- 	event = "VeryLazy",
-	-- 	init = function()
-	-- 		vim.o.timeout = true
-	-- 		vim.o.timeoutlen = 600
-	-- 		require("which-key").setup({})
-	-- 	end,
-	-- },
+	{
+		"folke/which-key.nvim",
+		event = "VeryLazy",
+		init = function()
+			vim.o.timeout = true
+			vim.o.timeoutlen = 600
+			require("which-key").setup({})
+		end,
+	},
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
@@ -561,7 +571,7 @@ require("lazy").setup({
 				"pylsp",
 				"wgsl_analyzer",
 				"gopls",
-				"zls"
+				"zls",
 			}
 			local lsp_config = require("lspconfig")
 			for _, lsp_server in ipairs(lsp_servers) do
@@ -569,6 +579,7 @@ require("lazy").setup({
 					capabilities = capabilities,
 				})
 			end
+			-- require'lspconfig'.qmlls6.setup{}
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 				callback = function(ev)

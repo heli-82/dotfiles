@@ -14,7 +14,7 @@ export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
 
-
+alias cia="ciadpi -f 1 --md5sig --disoob 3+s"
 alias hx="helix"
 alias pacman="sudo pacman"
 alias clr="clear"
