@@ -6,5 +6,5 @@
  - starship
  - zsh
 
-### Additional thanks for TehAwesomestKitteh
+### Additional thanks to TehAwesomestKitteh
 `https://tehawesomestkitteh.tumblr.com/`

@@ -27,6 +27,7 @@ vim.opt.fillchars = { eob = " " }
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = false
+vim.o.smartindent = true
 vim.opt.autoindent = true
 vim.opt.softtabstop = 0
 vim.opt.preserveindent = true
@@ -69,6 +70,12 @@ require("lazy").setup({
 			bonk.setup({
 				size = 1
 			})
+		end
+	},
+	{
+		"jake-stewart/force-cul.nvim",
+		config = function()
+			require("force-cul").setup()
 		end
 	},
 	{
@@ -274,7 +281,8 @@ require("lazy").setup({
 
 							local project_name = vim.fs.basename(repo.stdout:gsub("\n", ""))
 							if project_name == nil then
-								vim.notify("Unable to get project name ", vim.log.levels.WARN)
+								vim.notify("Unable to get project name ",
+									vim.log.levels.WARN)
 								return nil
 							end
 
@@ -541,20 +549,10 @@ require("lazy").setup({
 			require 'lspconfig'.html.setup {}
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			capabilities.textDocument.completion.completionItem.snippetSupport = false
-			-- capabilities.textDocument.completion.completionItem.insertReplaceSupport = false
-
-			-- vim.api.nvim_create_autocmd("LspAttach", {
-			-- 	callback = function(args)
-			-- 		local client = vim.lsp.get_client_by_id(args.data.client_id)
-			--
-			-- 		if client and client.server_capabilities.inlayHintProvider then
-			-- 			vim.lsp.inlay_hint.enable(args.buf, true)
-			-- 		end
-			-- 	end
-			-- })
 			require("lspconfig").lua_ls.setup({
 				on_init = function(client)
-					client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+					client.config.settings.Lua = vim.tbl_deep_extend("force",
+						client.config.settings.Lua, {
 						runtime = { version = "LuaJIT" },
 						workspace = {
 							checkThirdParty = false,
@@ -593,6 +591,58 @@ require("lazy").setup({
 						vim.lsp.buf.format()
 					end, { desc = "Format current buffer with LSP" })
 				end
+			})
+			require("lspconfig").clangd.setup({
+				settings = {
+					clangd = {
+						InlayHints = {
+							Designators = true,
+							Enabled = true,
+							ParameterNames = true,
+							DeducedTypes = true,
+						},
+						fallbackFlags = { "-std=c++20" },
+					},
+				}
+			})
+
+			require("lspconfig").rust_analyzer.setup({
+				settings = {
+					["rust-analyzer"] = {
+						inlayHints = {
+							bindingModeHints = {
+								enable = false,
+							},
+							chainingHints = {
+								enable = true,
+							},
+							closingBraceHints = {
+								enable = true,
+								minLines = 25,
+							},
+							closureReturnTypeHints = {
+								enable = "never",
+							},
+							lifetimeElisionHints = {
+								enable = "never",
+								useParameterNames = false,
+							},
+							maxLength = 25,
+							parameterHints = {
+								enable = true,
+							},
+							reborrowHints = {
+								enable = "never",
+							},
+							renderColons = true,
+							typeHints = {
+								enable = true,
+								hideClosureInitialization = false,
+								hideNamedConstructor = false,
+							},
+						},
+					}
+				}
 			})
 		end,
 	},
@@ -717,7 +767,9 @@ require("lazy").setup({
 							local fixed_width = 32
 							if #content > fixed_width then
 								local ellipsis = ""
-								vim_item.abbr = " " .. vim.fn.strcharpart(content, 0, fixed_width - 1) .. ellipsis
+								vim_item.abbr = " " ..
+								vim.fn.strcharpart(content, 0, fixed_width - 1) ..
+								ellipsis
 							else
 								vim_item.abbr = " " .. string.format("%-32s", content)
 							end
