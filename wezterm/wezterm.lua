@@ -1,6 +1,7 @@
 local wezterm = require 'wezterm'
 local config = {}
 
+config.disable_default_key_bindings = true
 config.font = wezterm.font 'JetBrains Mono'
 config.color_scheme = 'Whimsy'
 config.use_fancy_tab_bar = false

@@ -1,3 +1,5 @@
+fish_add_path $HOME/.local/bin
+
 alias clr "clear"
 alias zl "zellij"
 alias nv "nvim"
