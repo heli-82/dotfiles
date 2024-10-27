@@ -1,6 +1,6 @@
 export LANG=en_US.UTF-8
 export ZSH="$HOME/.oh-my-zsh"
-export PATH=/home/heli/.local/bin:$PATH
+export PATH=$HOME/.local/bin:$PATH
 export EDITOR=nvim
 export LD_LIBRARY_PATH="./fmod/api/core/lib/x86_64:./fmod/api/studio/lib/x86_64"
 
@@ -21,6 +21,7 @@ alias clr="clear"
 alias cr="cargo run"
 alias nv="nvim"
 alias lv="lvim"
+alias cia="ciadpi -f 1 --md5sig --disoob 3+s"
 alias пиздец="neofetch"
 alias vv="python -m venv .venv"
 alias va="source .venv/bin/activate"
