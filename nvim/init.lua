@@ -25,8 +25,10 @@ end
 
 vim.opt.fillchars = { eob = " " }
 vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
-vim.opt.expandtab = false
+vim.opt.smarttab = true
+vim.opt.expandtab = true
 vim.o.smartindent = true
 vim.opt.autoindent = true
 vim.opt.softtabstop = 0
