@@ -6,7 +6,7 @@ config.use_fancy_tab_bar = false
 config.enable_tab_bar = false
 config.enable_wayland = true
 config.max_fps = 60
-
+window_decorations = "TITLE | RESIZE"
 config.window_padding = {
 	left = 0,
 	right = 0,
