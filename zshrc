@@ -6,7 +6,7 @@ export LD_LIBRARY_PATH="./fmod/api/core/lib/x86_64:./fmod/api/studio/lib/x86_64"
 
 ZSH_THEME="xiong-chiamiov-plus"
 
-plugins=(git)
+plugins=(git colored-man-pages zsh-cargo-completion)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -31,8 +31,12 @@ alias tmux="tmux -2"
 alias clown="git clone"
 alias yt-parallel=".//home/heli/Projects/repos/yt-parallel/yt-parallel.sh"
 alias cock="cargo"
+alias dementia="sudo awg-quick up wg0"
+alias no-dementia="sudo awg-quick down wg0"
 
-source ~/.zsh/zsh-syntax-highlighting.zsh
+source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.zsh/zsh-history-substring-search/zsh-history-substring-search.zsh
 
 eval "$(zoxide init zsh)"
 eval "$(fzf --zsh)"

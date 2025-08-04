@@ -1,0 +1,8 @@
+-o /home/heli/Videos/%(title)s.%(ext)s
+
+--format bestvideo*+bestaudio/best
+--embed-thumbnail
+--embed-metadata
+--concurrent-fragments 10
+
+--file-access-retries infinite

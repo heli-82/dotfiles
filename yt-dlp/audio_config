@@ -1,0 +1,7 @@
+-o /home/heli/Music/%(title)s.%(ext)s
+-x
+--audio-format flac
+--embed-thumbnail
+--embed-metadata
+
+--file-access-retries infinite

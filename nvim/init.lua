@@ -430,6 +430,12 @@ require("lazy").setup({
         end,
     },
     {
+        "wstucco/c3.nvim",
+        config = function()
+            require("c3")
+        end,
+    },
+    {
         "lukas-reineke/indent-blankline.nvim",
         main = "ibl",
         opts = {
@@ -507,7 +513,7 @@ require("lazy").setup({
                 "gopls",
                 "zls",
                 "html",
-                "cssls"
+                "cssls",
             }
             local lsp_config = require("lspconfig")
             for _, lsp_server in ipairs(lsp_servers) do
