@@ -6,12 +6,15 @@ alias clr clear
 alias zl zellij
 alias nv nvim
 alias clr clear
+alias cls clear
 alias hx helix
-#alias pacman "sudo pacman"
+alias fih fish
+#alias pacman "doas pacman"
 alias ca "cargo add"
 alias cb "cargo build"
 alias cr "cargo run"
-alias scoof spoofdpi
+alias ls "lsd"
+alias scoof "spoofdpi"
 alias vv "python -m venv .venv"
 alias va venv_activate
 alias dementia "sudo awg-quick up wg0"
