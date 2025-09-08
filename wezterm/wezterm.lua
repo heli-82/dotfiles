@@ -86,7 +86,7 @@ config.background = {
 		vertical_align = "Middle",
 		horizontal_align = "Center",
 	},
-	{
+	--[[{
 		source = {
 			File = wezterm.config_dir .. "/niko.png"
 		},
@@ -99,7 +99,7 @@ config.background = {
 		vertical_offset = "-1.0cell",
 		horizontal_offset = "0.0cell",
 		hsb = dimmer
-	}
+	}]]
 }
 
 return config
