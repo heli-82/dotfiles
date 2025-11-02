@@ -1,6 +1,14 @@
 fish_add_path $HOME/.local/bin
+fish_add_path $HOME/miniconda3/bin
+fish_add_path $HOME/go/bin
 
 set fish_greeting
+
+export DEVKITPRO="/opt/devkitpro"
+export DEVKITA64="$DEVKITPRO/devkitA64"
+export PATH="$PATH:$DEVKITA64/bin"
+export PATH="$PATH:$DEVKITPRO/tools/bin/"
+export ANDROID_NDK_HOME="/opt/android-ndk"
 
 alias clr clear
 alias zl zellij

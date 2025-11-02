@@ -25,7 +25,6 @@ vim.opt.hlsearch = false
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "number"
 
-vim.lsp.inlay_hint.enable(true)
 vim.diagnostic.config({ virtual_text = false })
 --setting up lazy.nvim
 vim.g.loaded_netrw = 1
@@ -65,7 +64,7 @@ require("lazy").setup({
         priority = 1025
     },
     {
-        "rebolt/kanagawa.nvim",
+        "rebelot/kanagawa.nvim",
         lazy = false,
         priority = 1024,
         config = function()
@@ -237,7 +236,7 @@ require("lazy").setup({
                 lualine_c = { "diff" },
 
                 lualine_x = {},
-                lualine_y = { { "require'lsp-status'.status()" }, "diagnostics", "branch"  },
+                lualine_y = { { "require'lsp-status'.status()" }, "diagnostics", "branch" },
                 lualine_z = { "location" },
             },
         },
@@ -286,7 +285,7 @@ require("lazy").setup({
                         preview_width = 0.5,
                     },]]
                     file_ignore_patterns = {
-                        "build/*", ".*import", ".*png"
+                        ".*import", ".*png"
                     },
                     --layout_strategy = "horizontal",
                     layout_strategy = "vertical",
@@ -341,7 +340,7 @@ require("lazy").setup({
 
         -- Don't calculate root dir on specific directories
         -- Ex: { "~/.cargo/*", ... }
-        exclude_dirs = {"*/build/*", "*/.cargo/*"},
+        exclude_dirs = { "*/build/*", "*/.cargo/*" },
 
         -- Show hidden files in telescope
         show_hidden = false,
@@ -485,6 +484,7 @@ require("lazy").setup({
         config = function()
             require("mason").setup()
             require("mason-lspconfig").setup({
+                automatic_enable = false,
                 ensure_installed = { "lua_ls" }
             })
             require('lspconfig').cssls.setup {}
@@ -548,6 +548,16 @@ require("lazy").setup({
                         fallbackFlags = { "-std=c++20" },
                     },
                 }
+            })
+
+            vim.api.nvim_create_autocmd("LspAttach", {
+                callback = function(args)
+                    local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+                    if client and client.server_capabilities.inlayHintProvider then
+                        vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+                    end
+                end
             })
 
             require("lspconfig").rust_analyzer.setup({
